@@ -1,0 +1,42 @@
+/**:
+  ros__parameters:
+    use_sim_time: true
+    common:
+      img_topic: /camera/image
+      lid_topic: /points_fastlio
+      imu_topic: /imu
+      img_en: 1
+      lidar_en: 1
+    preprocess:
+      lidar_type: 2  # Velodyne VLP-16
+      scan_line: 16
+      point_filter_num: 2
+      filter_size_surf: 0.25
+      blind: 0.35
+    imu:
+      imu_en: true
+    extrin_calib:
+      # Rover defaults. The Office launch derives translations from the selected model.
+      # p_imu = extrinsic_R * p_lidar + extrinsic_T
+      extrinsic_R: [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]
+      extrinsic_T: [0.1, 0.0, 0.3]
+      # p_camera_optical = Rcl * p_lidar + Pcl
+      Rcl: [0.0, -1.0, 0.0, 0.0, 0.0, -1.0, 1.0, 0.0, 0.0]
+      Pcl: [0.0, -0.07, -0.18]
+    vio:
+      exposure_estimate_en: false
+    uav:
+      gravity_align_en: true
+    # Intrinsics from Gazebo /camera/camera_info for the camera in model.sdf.
+    cam_model: Pinhole
+    cam_width: 640
+    cam_height: 480
+    scale: 1.0
+    cam_fx: 381.36115024798124
+    cam_fy: 381.3611502479812
+    cam_cx: 320.0
+    cam_cy: 240.0
+    cam_d0: 0.0
+    cam_d1: 0.0
+    cam_d2: 0.0
+    cam_d3: 0.0

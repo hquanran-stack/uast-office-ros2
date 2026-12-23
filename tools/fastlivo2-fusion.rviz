@@ -1,0 +1,64 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+  - Class: rviz_common/Views
+    Name: Views
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Enabled: true
+      Name: Grid
+      Cell Size: 1
+      Plane Cell Count: 20
+    - Class: rviz_default_plugins/PointCloud2
+      Name: 彩色融合点云
+      Enabled: true
+      Topic:
+        Value: /cloud_registered
+        Reliability Policy: Best Effort
+      Position Transformer: XYZ
+      Color Transformer: RGB8
+      Style: Flat Squares
+      Size (m): 0.055
+      Decay Time: 45
+    - Class: rviz_default_plugins/PointCloud2
+      Name: 激光几何点云
+      Enabled: false
+      Topic:
+        Value: /planning_cloud
+        Reliability Policy: Best Effort
+      Position Transformer: XYZ
+      Color Transformer: AxisColor
+      Axis: Z
+      Style: Flat Squares
+      Size (m): 0.035
+      Decay Time: 8
+    - Class: rviz_default_plugins/Path
+      Name: FAST-LIVO2 轨迹
+      Enabled: true
+      Topic:
+        Value: /path
+        Reliability Policy: Best Effort
+      Color: 90; 215; 70
+      Line Style: Lines
+  Global Options:
+    Background Color: 36; 37; 43
+    Fixed Frame: camera_init
+  Tools:
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/Select
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 19
+      Focal Point:
+        X: 5.9
+        Y: 2.8
+        Z: 0
+      Pitch: 0.8
+      Yaw: 0.7
+Window Geometry:
+  Width: 1280
+  Height: 840

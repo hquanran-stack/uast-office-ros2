@@ -1,0 +1,138 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+  - Class: rviz_common/Views
+    Name: Views
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Enabled: true
+      Cell Size: 1
+      Plane Cell Count: 24
+    - Class: rviz_default_plugins/Map
+      Name: 全局代价地图
+      Enabled: true
+      Alpha: 0.82
+      Color Scheme: costmap
+      Draw Behind: true
+      Topic:
+        Value: /global_costmap/costmap
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+      Update Topic:
+        Value: /global_costmap/costmap_updates
+    - Class: rviz_default_plugins/Map
+      Name: 局部代价地图
+      Enabled: true
+      Alpha: 0.55
+      Color Scheme: costmap
+      Draw Behind: false
+      Topic:
+        Value: /local_costmap/costmap
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+      Update Topic:
+        Value: /local_costmap/costmap_updates
+    - Class: rviz_default_plugins/PointCloud2
+      Name: Live LiDAR Point Cloud
+      Enabled: false
+      Topic:
+        Value: /points_fastlio
+        Reliability Policy: Best Effort
+        Durability Policy: Volatile
+      Position Transformer: XYZ
+      Color Transformer: AxisColor
+      Axis: Z
+      Style: Flat Squares
+      Size (m): 0.035
+      Alpha: 0.75
+      Decay Time: 1.5
+    - Class: rviz_default_plugins/Path
+      Name: Nav2 Path
+      Enabled: true
+      Topic:
+        Value: /plan
+      Color: 45; 210; 255
+      Line Style: Lines
+    - Class: rviz_default_plugins/Path
+      Name: UAST 局部轨迹
+      Enabled: true
+      Topic:
+        Value: /office_demo/uast_path
+      Color: 225; 125; 250
+      Line Style: Lines
+    - Class: rviz_default_plugins/PointStamped
+      Name: Detected Target XYZ
+      Enabled: true
+      Topic:
+        Value: /office_demo/target_relative
+      Color: 255; 128; 48
+      Radius: 0.09
+      History Length: 1
+    - Class: rviz_default_plugins/PointStamped
+      Name: 下视目标位置
+      Enabled: true
+      Topic:
+        Value: /office_demo/target_below
+      Color: 90; 224; 220
+      Radius: 0.07
+      History Length: 1
+    - Class: rviz_default_plugins/Marker
+      Name: 失视预测位置
+      Enabled: true
+      Topic:
+        Value: /office_demo/virtual_target
+    - Class: rviz_default_plugins/Marker
+      Name: 起飞返航点
+      Enabled: true
+      Topic:
+        Value: /office_demo/takeoff_marker
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+    - Class: rviz_default_plugins/Pose
+      Name: Following Goal
+      Enabled: true
+      Topic:
+        Value: /office_demo/follow_goal
+      Color: 120; 235; 70
+      Shape: Arrow
+    - Class: rviz_default_plugins/Pose
+      Name: 航迹搜索目标
+      Enabled: true
+      Topic:
+        Value: /office_demo/search_goal
+      Color: 240; 205; 82
+      Shape: Arrow
+    - Class: rviz_default_plugins/Polygon
+      Name: Robot Footprint
+      Enabled: true
+      Topic:
+        Value: /local_costmap/published_footprint
+      Color: 245; 175; 60
+  Global Options:
+    Background Color: 36; 37; 43
+    Fixed Frame: odom
+  Tools:
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/MoveCamera
+  Views:
+    Current:
+      Class: rviz_default_plugins/TopDownOrtho
+      Scale: 40
+      X: 0
+      Y: 0
+    Saved:
+      - Class: rviz_default_plugins/Orbit
+        Name: Navigation 3D
+        Distance: 18
+        Focal Point:
+          X: 0
+          Y: 0
+          Z: 0
+        Pitch: 0.9
+        Yaw: 4.6
+Window Geometry:
+  Width: 1280
+  Height: 840

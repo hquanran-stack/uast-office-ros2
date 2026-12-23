@@ -1,0 +1,648 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.8">
+  <model name="office_tracker_drone">
+    <link name="base_link">
+      <inertial>
+        <!-- Counterbalance the forward-facing depth camera and LiDAR. -->
+        <pose>-0.00995 0 -0.02 0 0 0</pose>
+        <mass>1.02</mass>
+        <inertia>
+          <ixx>0.016</ixx>
+          <iyy>0.019</iyy>
+          <izz>0.030</izz>
+        </inertia>
+      </inertial>
+      <collision name="body">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.32 0.22 0.13</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="body_shell">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.32 0.22 0.13</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.20 0.43 0.83 1</ambient>
+          <diffuse>0.20 0.43 0.83 1</diffuse>
+        </material>
+      </visual>
+      <visual name="navy_top">
+        <pose>0 0 0.074 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.25 0.18 0.025</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.10 0.17 0.29 1</ambient>
+          <diffuse>0.10 0.17 0.29 1</diffuse>
+        </material>
+      </visual>
+      <visual name="nose_mark">
+        <pose>0.163 0 0.015 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.009 0.1 0.036</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.97 0.65 0.24 1</ambient>
+          <diffuse>0.97 0.65 0.24 1</diffuse>
+        </material>
+      </visual>
+      <visual name="arm_0">
+        <pose>0 0 0.009 0 0 0.785398</pose>
+        <geometry>
+          <box>
+            <size>0.48 0.036 0.034</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.18 0.23 0.31 1</ambient>
+          <diffuse>0.18 0.23 0.31 1</diffuse>
+        </material>
+      </visual>
+      <visual name="arm_1">
+        <pose>0 0 0.009 0 0 -0.785398</pose>
+        <geometry>
+          <box>
+            <size>0.48 0.036 0.034</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.18 0.23 0.31 1</ambient>
+          <diffuse>0.18 0.23 0.31 1</diffuse>
+        </material>
+      </visual>
+      <collision name="skid_collision_0">
+        <pose>0 0.085 -0.087 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.27 0.034 0.038</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="skid_0">
+        <pose>0 0.085 -0.087 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.27 0.034 0.038</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.25 0.30 0.41 1</ambient>
+          <diffuse>0.25 0.30 0.41 1</diffuse>
+        </material>
+      </visual>
+      <collision name="skid_collision_1">
+        <pose>0 -0.085 -0.087 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.27 0.034 0.038</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="skid_1">
+        <pose>0 -0.085 -0.087 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.27 0.034 0.038</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.25 0.30 0.41 1</ambient>
+          <diffuse>0.25 0.30 0.41 1</diffuse>
+        </material>
+      </visual>
+      <sensor name="down_rgbd" type="rgbd_camera">
+        <pose>0 0 -0.11 0 1.57079632679 0</pose>
+        <topic>/camera_down</topic>
+        <ignition_frame_id>camera_down_optical_frame</ignition_frame_id>
+        <update_rate>8</update_rate>
+        <always_on>true</always_on>
+        <camera>
+          <horizontal_fov>1.83259571459</horizontal_fov>
+          <image>
+            <width>480</width>
+            <height>360</height>
+            <format>R8G8B8</format>
+          </image>
+          <clip>
+            <near>0.12</near>
+            <far>6</far>
+          </clip>
+        </camera>
+      </sensor>
+      <sensor name="imu" type="imu">
+        <topic>/imu</topic>
+        <ignition_frame_id>imu_link</ignition_frame_id>
+        <update_rate>200</update_rate>
+        <always_on>true</always_on>
+        <imu>
+          <angular_velocity>
+            <x>
+              <noise type="gaussian">
+                <mean>0</mean>
+                <stddev>0.002</stddev>
+                <bias_mean>0.0005</bias_mean>
+              </noise>
+            </x>
+            <y>
+              <noise type="gaussian">
+                <mean>0</mean>
+                <stddev>0.002</stddev>
+                <bias_mean>0.0005</bias_mean>
+              </noise>
+            </y>
+            <z>
+              <noise type="gaussian">
+                <mean>0</mean>
+                <stddev>0.002</stddev>
+                <bias_mean>0.0005</bias_mean>
+              </noise>
+            </z>
+          </angular_velocity>
+          <linear_acceleration>
+            <x>
+              <noise type="gaussian">
+                <mean>0</mean>
+                <stddev>0.02</stddev>
+                <bias_mean>0.01</bias_mean>
+              </noise>
+            </x>
+            <y>
+              <noise type="gaussian">
+                <mean>0</mean>
+                <stddev>0.02</stddev>
+                <bias_mean>0.01</bias_mean>
+              </noise>
+            </y>
+            <z>
+              <noise type="gaussian">
+                <mean>0</mean>
+                <stddev>0.02</stddev>
+                <bias_mean>0.01</bias_mean>
+              </noise>
+            </z>
+          </linear_acceleration>
+        </imu>
+      </sensor>
+    </link>
+    <link name="lidar_link">
+      <pose>0 0 0.143 0 0 0</pose>
+      <inertial>
+        <mass>0.10</mass>
+        <inertia>
+          <ixx>0.0005</ixx>
+          <iyy>0.0005</iyy>
+          <izz>0.0005</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <visual name="v">
+        <geometry>
+          <cylinder>
+            <radius>0.05</radius>
+            <length>0.07</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.3 0.3 0.3 1</ambient>
+          <diffuse>0.3 0.3 0.3 1</diffuse>
+        </material>
+      </visual>
+      <visual name="deck_mount">
+        <pose>0 0 -0.042 0 0 0</pose>
+        <geometry><cylinder><radius>0.039</radius><length>0.036</length></cylinder></geometry>
+        <material><ambient>0.17 0.23 0.34 1</ambient><diffuse>0.17 0.23 0.34 1</diffuse></material>
+      </visual>
+      <sensor name="lidar" type="gpu_lidar">
+        <topic>/lidar</topic>
+        <ignition_frame_id>lidar_link</ignition_frame_id>
+        <update_rate>10</update_rate>
+        <always_on>true</always_on>
+        <ray>
+          <scan>
+            <horizontal>
+              <samples>1800</samples>
+              <min_angle>-3.14159</min_angle>
+              <max_angle>3.14159</max_angle>
+            </horizontal>
+            <vertical>
+              <samples>16</samples>
+              <min_angle>-0.2618</min_angle>
+              <max_angle>0.2618</max_angle>
+            </vertical>
+          </scan>
+          <range>
+            <min>0.3</min>
+            <max>100</max>
+            <resolution>0.01</resolution>
+          </range>
+          <noise>
+            <type>gaussian</type>
+            <mean>0</mean>
+            <stddev>0.01</stddev>
+          </noise>
+        </ray>
+      </sensor>
+    </link>
+    <joint name="lidar_joint" type="fixed">
+      <parent>base_link</parent>
+      <child>lidar_link</child>
+    </joint>
+    <link name="camera_link">
+      <pose>0.203 0 0.032 0 0 0</pose>
+      <inertial>
+        <mass>0.05</mass>
+        <inertia>
+          <ixx>0.00001</ixx>
+          <iyy>0.00001</iyy>
+          <izz>0.00001</izz>
+        </inertia>
+      </inertial>
+      <visual name="housing">
+        <pose>-0.03 0 0 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.05 0.09 0.035</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.15 0.15 0.15 1</ambient>
+          <diffuse>0.15 0.15 0.15 1</diffuse>
+        </material>
+      </visual>
+      <visual name="lens">
+        <pose>-0.006 0 0 0 1.5707963 0</pose>
+        <geometry><cylinder><radius>0.014</radius><length>0.019</length></cylinder></geometry>
+        <material><ambient>0.12 0.29 0.46 1</ambient><diffuse>0.12 0.29 0.46 1</diffuse></material>
+      </visual>
+      <sensor name="front_rgbd" type="rgbd_camera">
+        <topic>/camera</topic>
+        <ignition_frame_id>camera_optical_frame</ignition_frame_id>
+        <update_rate>25</update_rate>
+        <always_on>true</always_on>
+        <camera>
+          <horizontal_fov>1.3962634</horizontal_fov>
+          <image>
+            <width>640</width>
+            <height>480</height>
+            <format>R8G8B8</format>
+          </image>
+          <clip>
+            <near>0.15</near>
+            <far>15</far>
+          </clip>
+        </camera>
+      </sensor>
+    </link>
+    <joint name="camera_joint" type="fixed">
+      <parent>base_link</parent>
+      <child>camera_link</child>
+    </joint>
+    <link name="rotor_0">
+      <pose>0.17 0.17 0.038 0 0 0</pose>
+      <inertial>
+        <mass>0.012</mass>
+        <inertia>
+          <ixx>0.000015</ixx>
+          <iyy>0.000015</iyy>
+          <izz>0.000028</izz>
+        </inertia>
+      </inertial>
+      <visual name="hub">
+        <geometry>
+          <cylinder>
+            <radius>0.025</radius>
+            <length>0.034</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.32 0.46 0.68 1</ambient>
+          <diffuse>0.32 0.46 0.68 1</diffuse>
+        </material>
+      </visual>
+      <visual name="blade">
+        <pose>0 0 0.022 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.16 0.025 0.009</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.18 0.20 0.25 1</ambient>
+          <diffuse>0.18 0.20 0.25 1</diffuse>
+        </material>
+      </visual>
+      <visual name="blade_tip">
+        <pose>0.066 0 0.022 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.024 0.026 0.010</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.96 0.55 0.20 1</ambient>
+          <diffuse>0.96 0.55 0.20 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    <joint name="rotor_0_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>rotor_0</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+      </axis>
+    </joint>
+    <plugin filename="ignition-gazebo-multicopter-motor-model-system" name="ignition::gazebo::systems::MulticopterMotorModel">
+      <robotNamespace>office_tracker_drone</robotNamespace>
+      <jointName>rotor_0_joint</jointName>
+      <linkName>rotor_0</linkName>
+      <turningDirection>ccw</turningDirection>
+      <timeConstantUp>0.0125</timeConstantUp>
+      <timeConstantDown>0.025</timeConstantDown>
+      <maxRotVelocity>850</maxRotVelocity>
+      <motorConstant>8.54858e-06</motorConstant>
+      <momentConstant>0.016</momentConstant>
+      <commandSubTopic>gazebo/command/motor_speed</commandSubTopic>
+      <motorNumber>0</motorNumber>
+      <rotorDragCoefficient>8.06428e-05</rotorDragCoefficient>
+      <rollingMomentCoefficient>1e-06</rollingMomentCoefficient>
+      <rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim>
+      <motorType>velocity</motorType>
+    </plugin>
+    <link name="rotor_1">
+      <pose>-0.17 -0.17 0.038 0 0 0</pose>
+      <inertial>
+        <mass>0.012</mass>
+        <inertia>
+          <ixx>0.000015</ixx>
+          <iyy>0.000015</iyy>
+          <izz>0.000028</izz>
+        </inertia>
+      </inertial>
+      <visual name="hub">
+        <geometry>
+          <cylinder>
+            <radius>0.025</radius>
+            <length>0.034</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.32 0.46 0.68 1</ambient>
+          <diffuse>0.32 0.46 0.68 1</diffuse>
+        </material>
+      </visual>
+      <visual name="blade">
+        <pose>0 0 0.022 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.16 0.025 0.009</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.18 0.20 0.25 1</ambient>
+          <diffuse>0.18 0.20 0.25 1</diffuse>
+        </material>
+      </visual>
+      <visual name="blade_tip">
+        <pose>0.066 0 0.022 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.024 0.026 0.010</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.96 0.55 0.20 1</ambient>
+          <diffuse>0.96 0.55 0.20 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    <joint name="rotor_1_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>rotor_1</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+      </axis>
+    </joint>
+    <plugin filename="ignition-gazebo-multicopter-motor-model-system" name="ignition::gazebo::systems::MulticopterMotorModel">
+      <robotNamespace>office_tracker_drone</robotNamespace>
+      <jointName>rotor_1_joint</jointName>
+      <linkName>rotor_1</linkName>
+      <turningDirection>ccw</turningDirection>
+      <timeConstantUp>0.0125</timeConstantUp>
+      <timeConstantDown>0.025</timeConstantDown>
+      <maxRotVelocity>850</maxRotVelocity>
+      <motorConstant>8.54858e-06</motorConstant>
+      <momentConstant>0.016</momentConstant>
+      <commandSubTopic>gazebo/command/motor_speed</commandSubTopic>
+      <motorNumber>1</motorNumber>
+      <rotorDragCoefficient>8.06428e-05</rotorDragCoefficient>
+      <rollingMomentCoefficient>1e-06</rollingMomentCoefficient>
+      <rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim>
+      <motorType>velocity</motorType>
+    </plugin>
+    <link name="rotor_2">
+      <pose>0.17 -0.17 0.038 0 0 0</pose>
+      <inertial>
+        <mass>0.012</mass>
+        <inertia>
+          <ixx>0.000015</ixx>
+          <iyy>0.000015</iyy>
+          <izz>0.000028</izz>
+        </inertia>
+      </inertial>
+      <visual name="hub">
+        <geometry>
+          <cylinder>
+            <radius>0.025</radius>
+            <length>0.034</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.32 0.46 0.68 1</ambient>
+          <diffuse>0.32 0.46 0.68 1</diffuse>
+        </material>
+      </visual>
+      <visual name="blade">
+        <pose>0 0 0.022 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.16 0.025 0.009</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.18 0.20 0.25 1</ambient>
+          <diffuse>0.18 0.20 0.25 1</diffuse>
+        </material>
+      </visual>
+      <visual name="blade_tip">
+        <pose>0.066 0 0.022 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.024 0.026 0.010</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.96 0.55 0.20 1</ambient>
+          <diffuse>0.96 0.55 0.20 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    <joint name="rotor_2_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>rotor_2</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+      </axis>
+    </joint>
+    <plugin filename="ignition-gazebo-multicopter-motor-model-system" name="ignition::gazebo::systems::MulticopterMotorModel">
+      <robotNamespace>office_tracker_drone</robotNamespace>
+      <jointName>rotor_2_joint</jointName>
+      <linkName>rotor_2</linkName>
+      <turningDirection>cw</turningDirection>
+      <timeConstantUp>0.0125</timeConstantUp>
+      <timeConstantDown>0.025</timeConstantDown>
+      <maxRotVelocity>850</maxRotVelocity>
+      <motorConstant>8.54858e-06</motorConstant>
+      <momentConstant>0.016</momentConstant>
+      <commandSubTopic>gazebo/command/motor_speed</commandSubTopic>
+      <motorNumber>2</motorNumber>
+      <rotorDragCoefficient>8.06428e-05</rotorDragCoefficient>
+      <rollingMomentCoefficient>1e-06</rollingMomentCoefficient>
+      <rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim>
+      <motorType>velocity</motorType>
+    </plugin>
+    <link name="rotor_3">
+      <pose>-0.17 0.17 0.038 0 0 0</pose>
+      <inertial>
+        <mass>0.012</mass>
+        <inertia>
+          <ixx>0.000015</ixx>
+          <iyy>0.000015</iyy>
+          <izz>0.000028</izz>
+        </inertia>
+      </inertial>
+      <visual name="hub">
+        <geometry>
+          <cylinder>
+            <radius>0.025</radius>
+            <length>0.034</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.32 0.46 0.68 1</ambient>
+          <diffuse>0.32 0.46 0.68 1</diffuse>
+        </material>
+      </visual>
+      <visual name="blade">
+        <pose>0 0 0.022 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.16 0.025 0.009</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.18 0.20 0.25 1</ambient>
+          <diffuse>0.18 0.20 0.25 1</diffuse>
+        </material>
+      </visual>
+      <visual name="blade_tip">
+        <pose>0.066 0 0.022 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.024 0.026 0.010</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.96 0.55 0.20 1</ambient>
+          <diffuse>0.96 0.55 0.20 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    <joint name="rotor_3_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>rotor_3</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+      </axis>
+    </joint>
+    <plugin filename="ignition-gazebo-multicopter-motor-model-system" name="ignition::gazebo::systems::MulticopterMotorModel">
+      <robotNamespace>office_tracker_drone</robotNamespace>
+      <jointName>rotor_3_joint</jointName>
+      <linkName>rotor_3</linkName>
+      <turningDirection>cw</turningDirection>
+      <timeConstantUp>0.0125</timeConstantUp>
+      <timeConstantDown>0.025</timeConstantDown>
+      <maxRotVelocity>850</maxRotVelocity>
+      <motorConstant>8.54858e-06</motorConstant>
+      <momentConstant>0.016</momentConstant>
+      <commandSubTopic>gazebo/command/motor_speed</commandSubTopic>
+      <motorNumber>3</motorNumber>
+      <rotorDragCoefficient>8.06428e-05</rotorDragCoefficient>
+      <rollingMomentCoefficient>1e-06</rollingMomentCoefficient>
+      <rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim>
+      <motorType>velocity</motorType>
+    </plugin>
+    <plugin filename="ignition-gazebo-multicopter-control-system" name="ignition::gazebo::systems::MulticopterVelocityControl">
+      <robotNamespace>office_tracker_drone</robotNamespace>
+      <commandSubTopic>cmd_vel</commandSubTopic>
+      <comLinkName>base_link</comLinkName>
+      <velocityGain>2.7 2.7 2.7</velocityGain>
+      <attitudeGain>1.5 1.5 0.20</attitudeGain>
+      <angularRateGain>0.35 0.35 0.15</angularRateGain>
+      <maximumLinearAcceleration>1.5 1.5 1.5</maximumLinearAcceleration>
+      <rotorConfiguration>
+        <rotor>
+          <jointName>rotor_0_joint</jointName>
+          <forceConstant>8.54858e-06</forceConstant>
+          <momentConstant>0.016</momentConstant>
+          <direction>1</direction>
+        </rotor>
+        <rotor>
+          <jointName>rotor_1_joint</jointName>
+          <forceConstant>8.54858e-06</forceConstant>
+          <momentConstant>0.016</momentConstant>
+          <direction>1</direction>
+        </rotor>
+        <rotor>
+          <jointName>rotor_2_joint</jointName>
+          <forceConstant>8.54858e-06</forceConstant>
+          <momentConstant>0.016</momentConstant>
+          <direction>-1</direction>
+        </rotor>
+        <rotor>
+          <jointName>rotor_3_joint</jointName>
+          <forceConstant>8.54858e-06</forceConstant>
+          <momentConstant>0.016</momentConstant>
+          <direction>-1</direction>
+        </rotor>
+      </rotorConfiguration>
+    </plugin>
+    <plugin filename="ignition-gazebo-odometry-publisher-system" name="ignition::gazebo::systems::OdometryPublisher">
+      <odom_frame>odom</odom_frame>
+      <robot_base_frame>base_link</robot_base_frame>
+      <odom_topic>/wheel_odom</odom_topic>
+      <tf_topic>/wheel_odom_tf</tf_topic>
+      <odom_publish_frequency>50</odom_publish_frequency>
+      <dimensions>3</dimensions>
+    </plugin>
+    <plugin filename="ignition-gazebo-odometry-publisher-system" name="ignition::gazebo::systems::OdometryPublisher">
+      <odom_frame>world</odom_frame>
+      <robot_base_frame>base_link</robot_base_frame>
+      <odom_topic>/ground_truth</odom_topic>
+      <tf_topic>/ground_truth_tf</tf_topic>
+      <odom_publish_frequency>100</odom_publish_frequency>
+      <dimensions>3</dimensions>
+    </plugin>
+  </model>
+</sdf>

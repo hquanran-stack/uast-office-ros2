@@ -1,0 +1,112 @@
+<?xml version="1.0"?>
+<sdf version="1.8">
+  <model name="office_fpv_gate">
+    <static>true</static>
+    <link name="frame">
+      <collision name="left_post_collision">
+        <pose>0 0.92 1.02 0 0 0</pose>
+        <geometry><box><size>0.12 0.12 1.96</size></box></geometry>
+      </collision>
+      <visual name="left_post">
+        <pose>0 0.92 1.02 0 0 0</pose>
+        <geometry><box><size>0.12 0.12 1.96</size></box></geometry>
+        <material><ambient>0.17 0.54 0.92 1</ambient><diffuse>0.17 0.54 0.92 1</diffuse></material>
+      </visual>
+      <collision name="right_post_collision">
+        <pose>0 -0.92 1.02 0 0 0</pose>
+        <geometry><box><size>0.12 0.12 1.96</size></box></geometry>
+      </collision>
+      <visual name="right_post">
+        <pose>0 -0.92 1.02 0 0 0</pose>
+        <geometry><box><size>0.12 0.12 1.96</size></box></geometry>
+        <material><ambient>0.17 0.54 0.92 1</ambient><diffuse>0.17 0.54 0.92 1</diffuse></material>
+      </visual>
+      <collision name="upper_beam_collision">
+        <pose>0 0 1.94 0 0 0</pose>
+        <geometry><box><size>0.12 1.96 0.12</size></box></geometry>
+      </collision>
+      <visual name="upper_beam">
+        <pose>0 0 1.94 0 0 0</pose>
+        <geometry><box><size>0.12 1.96 0.12</size></box></geometry>
+        <material><ambient>0.97 0.59 0.17 1</ambient><diffuse>0.97 0.59 0.17 1</diffuse></material>
+      </visual>
+      <collision name="lower_beam_collision">
+        <pose>0 0 0.10 0 0 0</pose>
+        <geometry><box><size>0.12 1.96 0.12</size></box></geometry>
+      </collision>
+      <visual name="lower_beam">
+        <pose>0 0 0.10 0 0 0</pose>
+        <geometry><box><size>0.12 1.96 0.12</size></box></geometry>
+        <material><ambient>0.97 0.59 0.17 1</ambient><diffuse>0.97 0.59 0.17 1</diffuse></material>
+      </visual>
+      <collision name="left_foot_collision">
+        <pose>0 0.92 0.036 0 0 0</pose>
+        <geometry><box><size>0.43 0.20 0.072</size></box></geometry>
+      </collision>
+      <visual name="left_foot">
+        <pose>0 0.92 0.036 0 0 0</pose>
+        <geometry><box><size>0.43 0.20 0.072</size></box></geometry>
+        <material><ambient>0.22 0.27 0.36 1</ambient><diffuse>0.22 0.27 0.36 1</diffuse></material>
+      </visual>
+      <collision name="right_foot_collision">
+        <pose>0 -0.92 0.036 0 0 0</pose>
+        <geometry><box><size>0.43 0.20 0.072</size></box></geometry>
+      </collision>
+      <visual name="right_foot">
+        <pose>0 -0.92 0.036 0 0 0</pose>
+        <geometry><box><size>0.43 0.20 0.072</size></box></geometry>
+        <material><ambient>0.22 0.27 0.36 1</ambient><diffuse>0.22 0.27 0.36 1</diffuse></material>
+      </visual>
+      <visual name="left_band_0">
+        <pose>0 0.92 0.47 0 0 0</pose>
+        <geometry><box><size>0.123 0.123 0.075</size></box></geometry>
+        <material><ambient>0.94 0.95 0.98 1</ambient><diffuse>0.94 0.95 0.98 1</diffuse></material>
+      </visual>
+      <visual name="left_band_1">
+        <pose>0 0.92 0.79 0 0 0</pose>
+        <geometry><box><size>0.123 0.123 0.075</size></box></geometry>
+        <material><ambient>0.94 0.95 0.98 1</ambient><diffuse>0.94 0.95 0.98 1</diffuse></material>
+      </visual>
+      <visual name="left_band_2">
+        <pose>0 0.92 1.11 0 0 0</pose>
+        <geometry><box><size>0.123 0.123 0.075</size></box></geometry>
+        <material><ambient>0.94 0.95 0.98 1</ambient><diffuse>0.94 0.95 0.98 1</diffuse></material>
+      </visual>
+      <visual name="left_band_3">
+        <pose>0 0.92 1.43 0 0 0</pose>
+        <geometry><box><size>0.123 0.123 0.075</size></box></geometry>
+        <material><ambient>0.94 0.95 0.98 1</ambient><diffuse>0.94 0.95 0.98 1</diffuse></material>
+      </visual>
+      <visual name="left_band_4">
+        <pose>0 0.92 1.75 0 0 0</pose>
+        <geometry><box><size>0.123 0.123 0.075</size></box></geometry>
+        <material><ambient>0.94 0.95 0.98 1</ambient><diffuse>0.94 0.95 0.98 1</diffuse></material>
+      </visual>
+      <visual name="right_band_0">
+        <pose>0 -0.92 0.47 0 0 0</pose>
+        <geometry><box><size>0.123 0.123 0.075</size></box></geometry>
+        <material><ambient>0.94 0.95 0.98 1</ambient><diffuse>0.94 0.95 0.98 1</diffuse></material>
+      </visual>
+      <visual name="right_band_1">
+        <pose>0 -0.92 0.79 0 0 0</pose>
+        <geometry><box><size>0.123 0.123 0.075</size></box></geometry>
+        <material><ambient>0.94 0.95 0.98 1</ambient><diffuse>0.94 0.95 0.98 1</diffuse></material>
+      </visual>
+      <visual name="right_band_2">
+        <pose>0 -0.92 1.11 0 0 0</pose>
+        <geometry><box><size>0.123 0.123 0.075</size></box></geometry>
+        <material><ambient>0.94 0.95 0.98 1</ambient><diffuse>0.94 0.95 0.98 1</diffuse></material>
+      </visual>
+      <visual name="right_band_3">
+        <pose>0 -0.92 1.43 0 0 0</pose>
+        <geometry><box><size>0.123 0.123 0.075</size></box></geometry>
+        <material><ambient>0.94 0.95 0.98 1</ambient><diffuse>0.94 0.95 0.98 1</diffuse></material>
+      </visual>
+      <visual name="right_band_4">
+        <pose>0 -0.92 1.75 0 0 0</pose>
+        <geometry><box><size>0.123 0.123 0.075</size></box></geometry>
+        <material><ambient>0.94 0.95 0.98 1</ambient><diffuse>0.94 0.95 0.98 1</diffuse></material>
+      </visual>
+    </link>
+  </model>
+</sdf>

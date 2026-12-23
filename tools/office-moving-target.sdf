@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<sdf version="1.8">
+  <model name="office_moving_target">
+    <static>true</static>
+    <link name="box">
+      <collision name="collision">
+        <geometry><box><size>0.30 0.35 0.36</size></box></geometry>
+      </collision>
+      <visual name="green">
+        <geometry><box><size>0.30 0.35 0.36</size></box></geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <emissive>0.03 0.13 0.03 1</emissive>
+          <pbr><metal>
+            <albedo_map>model://office_surfaces/materials/textures/green-crate.png</albedo_map>
+            <metalness>0</metalness><roughness>0.9</roughness>
+          </metal></pbr>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

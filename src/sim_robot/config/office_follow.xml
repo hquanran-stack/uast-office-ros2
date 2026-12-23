@@ -1,0 +1,12 @@
+<root main_tree_to_execute="OfficeFollow">
+  <BehaviorTree ID="OfficeFollow">
+    <PipelineSequence>
+      <RateController hz="4.0">
+        <GoalUpdater input_goal="{goal}" output_goal="{updated_goal}">
+          <ComputePathToPose goal="{updated_goal}" path="{path}" planner_id="GridBased"/>
+        </GoalUpdater>
+      </RateController>
+      <FollowPath path="{path}" controller_id="FollowPath" goal_checker_id="general_goal_checker" server_timeout="200"/>
+    </PipelineSequence>
+  </BehaviorTree>
+</root>
