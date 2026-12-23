@@ -1,6 +1,16 @@
 # UAST Office 双无人机仿真
 
-> **恢复模型**　此仓库只保存源码、配置和模型校验清单。运行对应功能前，请从本地备份恢复 `tools/office-drone-yolo.onnx`、`tools/office-uast.onnx`，在仓库根目录运行 `sha256sum -c MODELS.sha256` 核对版本。检测器权重需单独准备。预训练策略的导出方法见下文。仿真记录只描述当时的配置，日志未提交。
+## 双机跟踪与返航
+
+[![UAST 双机跟踪、过门与融合建图预览](docs/demos/uast.webp)](docs/demos/uast.mp4)
+
+[查看或下载 MP4 · 1 分 05 秒](docs/demos/uast.mp4)
+
+观察左上角检测框和距离，结合右上角 Gazebo 俯视图，可以看到追踪机如何调整航向、跟随目标穿过方门。左下角显示 Nav2 代价地图，右下角显示 FAST-LIVO2 累积点云。第 50 秒切到返航后段，画面中可见 H 起飞点。
+
+这段录屏来自 2026 年 12 月 10 日的仿真，保留了当次界面显示的任务状态。不同轮次的落地确认及安全间距结果见 [验证记录](VALIDATION.md)。
+
+> **恢复模型**　此仓库保存源码、配置、演示视频和模型校验清单。运行对应功能前，请从本地备份恢复 `tools/office-drone-yolo.onnx`、`tools/office-uast.onnx`，在仓库根目录运行 `sha256sum -c MODELS.sha256` 核对版本。检测器权重需单独准备。预训练策略的导出方法见下文。仿真记录只描述当时的配置，日志未提交。
 
 仿真模型与部分启动代码基于 [slam-autonav-console](https://github.com/Leonhart999/slam-autonav-console)。第三方组件保留各目录的原许可和作者信息。
 
